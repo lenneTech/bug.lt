@@ -73,24 +73,24 @@ export const useBugReport = (): UseBugReportReturn => {
       if (!response?.success) {
         showToast({
           type: 'error',
-          title: 'Error',
-          description: response?.error || 'Failed to submit bug report',
+          title: 'Fehler',
+          description: response?.error || 'Die Meldung konnte nicht gesendet werden.',
         })
-        throw new Error(response?.error || 'Failed to submit bug report')
+        throw new Error(response?.error || 'Die Meldung konnte nicht gesendet werden.')
       }
 
       showToast({
         type: 'success',
-        title: 'Success',
-        description: 'Bug report submitted successfully',
+        title: 'Gesendet',
+        description: 'Vielen Dank, Ihre Meldung wurde übermittelt.',
       })
     }
     catch (fetchError: any) {
-      error.value = fetchError.message || 'Failed to submit bug report'
+      error.value = fetchError.message || 'Die Meldung konnte nicht gesendet werden.'
       showToast({
         type: 'error',
-        title: 'Error',
-        description: fetchError?.message || 'Failed to submit bug report',
+        title: 'Fehler',
+        description: fetchError?.message || 'Die Meldung konnte nicht gesendet werden.',
       })
       throw fetchError
     }

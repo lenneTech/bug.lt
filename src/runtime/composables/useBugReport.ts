@@ -49,28 +49,28 @@ export const useBugReport = (): UseBugReportReturn => {
       if (!response?.success) {
         toast.add({
           icon: 'i-bi-x-circle',
-          title: 'Error',
-          description: response?.error || 'Failed to submit bug report',
+          title: 'Fehler',
+          description: response?.error || 'Die Meldung konnte nicht gesendet werden.',
           color: 'error',
           duration: 7000,
         })
-        throw new Error(response?.error || 'Failed to submit bug report')
+        throw new Error(response?.error || 'Die Meldung konnte nicht gesendet werden.')
       }
 
       toast.add({
         icon: 'i-bi-check-circle',
-        title: 'Success',
-        description: 'Bug report submitted successfully',
+        title: 'Gesendet',
+        description: 'Vielen Dank, Ihre Meldung wurde übermittelt.',
         color: 'success',
         duration: 5000,
       })
     }
     catch (fetchError: any) {
-      error.value = fetchError.message || 'Failed to submit bug report'
+      error.value = fetchError.message || 'Die Meldung konnte nicht gesendet werden.'
       toast.add({
         icon: 'i-bi-x-circle',
-        title: 'Error',
-        description: fetchError?.message || 'Failed to submit bug report',
+        title: 'Fehler',
+        description: fetchError?.message || 'Die Meldung konnte nicht gesendet werden.',
         color: 'error',
         duration: 7000,
       })
