@@ -24,8 +24,28 @@ declare module '@nuxt/schema' {
       enableScreenshot?: boolean
       enableBrowserInfo?: boolean
       enableConsoleLogs?: boolean
+      enableNetworkRequests?: boolean
+      enableErrorBoundary?: boolean
+      enableUserJourney?: boolean
+      autoOpenOnError?: boolean
       theme?: 'light' | 'dark' | 'auto'
       maxConsoleLogs?: number
+      maxNetworkRequests?: number
+      userJourney?: {
+        enabled?: boolean
+        maxEvents?: number
+        captureClicks?: boolean
+        captureNavigation?: boolean
+        captureFormInteractions?: boolean
+        captureHover?: boolean
+        captureScroll?: boolean
+        captureInputChanges?: boolean
+        captureInputValues?: boolean
+        captureKeyboard?: boolean
+        captureErrors?: boolean
+        captureModalEvents?: boolean
+        throttleRate?: number
+      }
     }
   }
 }

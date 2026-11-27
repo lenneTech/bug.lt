@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useBugReport } from '../composables/useBugReport'
 import { captureScreenshot } from '../utils/screenshot'
-import type { BugReportConfig } from '~/src/runtime/types'
+import type { BugReportConfig } from '../types'
 import iconPng from '../public/icon.png'
 import { useRuntimeConfig } from '#imports'
 
@@ -65,7 +65,7 @@ const buttonClasses = computed(() => {
 
   return [
     baseClasses,
-    positionClasses[config.value.position],
+    config.value.position ? positionClasses[config.value.position] : '',
   ].join(' ')
 })
 </script>
