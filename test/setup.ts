@@ -1,9 +1,11 @@
-import { vi } from 'vitest'
+import { beforeEach, vi } from 'vitest'
 
 // Mock global functions that are available in Nuxt runtime but not in test environment
-global.defineNuxtConfig = vi.fn().mockImplementation(config => config)
-global.useRuntimeConfig = vi.fn()
-global.$fetch = vi.fn()
+Object.assign(globalThis, {
+  defineNuxtConfig: vi.fn().mockImplementation(config => config),
+  useRuntimeConfig: vi.fn(),
+  $fetch: vi.fn(),
+})
 
 // Mock Nuxt UI composables
 vi.mock('#ui/composables/useOverlay', () => ({
