@@ -53,4 +53,5 @@ state, or a feature that follows an existing decision.
 | [015](015-deployed-stages-configure-bug-lt-at-runtime-through-nuxt.md) | 2026-09-11 | Deployed stages configure bug.lt at runtime through `NUXT_BUG_LT_*` and `NUXT_PUBLIC_BUG_LT_*`; `process.env` in `nuxt.config.ts` is for local development only | accepted |
 | [016](016-npm-releases-are-published-through-npm-trusted-publishing.md) | 2026-11-07 | npm releases are published through npm Trusted Publishing (OIDC) with provenance from `release.yml`, without an `NPM_TOKEN` and without a fallback to one | accepted |
 | [017](017-user-documentation-lives-in-docs-as-numbered-english-pages.md) | 2026-11-25 | User documentation lives in `docs/` as numbered English pages in the docs.lennetech.app convention and changes in the same pull request as the code | accepted |
+| [018](018-runtime-dependencies-are-declared-as-caret-ranges-whose.md) | 2026-11-27 | Runtime dependencies are declared as caret ranges whose lower bound is the lowest version free of known advisories, not as exact pins | accepted |
 <!-- adr-index:end -->
