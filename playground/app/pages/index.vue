@@ -82,7 +82,7 @@ onMounted(() => {
             <UButton
               color="error"
               variant="outline"
-              @click="openBugReport"
+              @click="openBugReport()"
             >
               Report Bug
             </UButton>
@@ -181,7 +181,7 @@ onMounted(() => {
               <UButton
                 block
                 color="error"
-                @click="openBugReport"
+                @click="openBugReport()"
               >
                 Open Bug Report
               </UButton>

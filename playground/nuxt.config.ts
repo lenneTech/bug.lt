@@ -24,14 +24,5 @@ export default defineNuxtConfig({
 
     // Theme
     theme: 'auto',
-
-    // HTTP Basic Authentication (optional)
-    // For pages behind htaccess/HTTP Auth
-    httpAuth: process.env.NUXT_HTTP_AUTH_USERNAME && process.env.NUXT_HTTP_AUTH_PASSWORD
-      ? {
-          username: process.env.NUXT_HTTP_AUTH_USERNAME,
-          password: process.env.NUXT_HTTP_AUTH_PASSWORD,
-        }
-      : undefined,
   },
 })
