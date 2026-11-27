@@ -39,9 +39,9 @@ wrong bump, and merging to `main` is the only step a release needs.
   get it as a minor or patch.
 - How the release authenticates to npm and GitHub is
   [ADR-016](016-npm-releases-are-published-through-npm-trusted-publishing.md).
-- Some docs still describe the removed path: `CLAUDE.md:62` lists `npm version patch` / `git push origin --tags`, and
-  `CONTRIBUTING.md:46` and `CONTRIBUTING.md:72-74` mention a "Manual Release" workflow and `beta`/`alpha` branches that
-  `.releaserc.json` does not configure. What runs is `release.yml` and `.releaserc.json`.
+- Until DEV-3107, `CLAUDE.md` and `CONTRIBUTING.md` still described the removed manual path (`npm version patch`, a
+  "Manual Release" workflow, `beta`/`alpha` branches that `.releaserc.json` does not configure); they describe only
+  `release.yml` and `.releaserc.json` since then.
 
 ## Evidence
 

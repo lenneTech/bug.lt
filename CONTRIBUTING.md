@@ -42,11 +42,10 @@ git commit -m "docs: update README with new configuration options"
 
 ### Release Process
 
-1. **Automatic Releases**: Push commits to `main` branch with conventional commit messages
-2. **Manual Releases**: Use the "Manual Release" workflow in GitHub Actions
+Releases are automatic only: every push to `main` runs semantic-release (`.github/workflows/release.yml`), which derives the version from the conventional commit messages. There is no manual release workflow; never run `npm version` or push tags by hand.
 
 ### Version Bumping:
-- **Patch** (1.0.1): `fix:`, `docs:`, `style:`, `refactor:`, `perf:` commits
+- **Patch** (1.0.1): `fix:`, `style:`, `refactor:`, `perf:` and `docs(README):` commits (other `docs:` commits do not release)
 - **Minor** (1.1.0): `feat:` commits  
 - **Major** (2.0.0): `BREAKING CHANGE:` or `!` in commit messages
 - **No Release**: commits with scope `no-release`
@@ -69,9 +68,7 @@ The generated changelog will include emoji-categorized sections:
 - ⏪ **Reverts** - Commit reverts
 
 ### Branching Strategy:
-- **main** - Production releases
-- **beta** - Beta pre-releases (e.g., `1.1.0-beta.1`)
-- **alpha** - Alpha pre-releases (e.g., `1.1.0-alpha.1`)
+- **main** - Production releases (the only release branch in `.releaserc.json`; no pre-release channels)
 
 ### The semantic-release process will:
 - Analyze commits since the last release

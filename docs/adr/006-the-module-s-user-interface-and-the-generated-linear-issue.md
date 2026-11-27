@@ -20,9 +20,9 @@ well.
   "Technische Details" (`src/runtime/utils/linearApi.ts:391-399`, `src/runtime/utils/linearApi.ts:523`), and times are
   formatted `de-DE` (`src/runtime/utils/linearApi.ts:439`, `src/runtime/components/UserJourneyTimeline.vue:69`).
 - There is no option to switch the language.
-- Exception in the current code: the submit toasts are English ("Success", "Error", "Bug report submitted
-  successfully", `src/runtime/composables/useBugReport.ts:50-76`, `src/runtime/composables/useBugReport.plain.ts:76-92`).
-  They deviate from this decision; no source says they were meant to.
+- Until DEV-3107 the submit toasts were English ("Success", "Error", "Bug report submitted successfully"), with no
+  source saying they were meant to be; they are German since then (`src/runtime/composables/useBugReport.ts:50-76`,
+  `src/runtime/composables/useBugReport.plain.ts:76-92`).
 
 ## Rationale
 
@@ -40,8 +40,7 @@ well.
 - Apps whose users do not read German cannot use the interface as it is; supporting them is a change of this decision,
   not a fix.
 - New UI text is written in German, in both UI variants
-  ([ADR-014](014-ui-false-is-a-second-self-contained-implementation-without.md)). Translating the English toasts to
-  German follows this decision.
+  ([ADR-014](014-ui-false-is-a-second-self-contained-implementation-without.md)).
 - The repository's own documentation is not bound by this: `docs/` and `CLAUDE.md` are English, the README is German
   ([ADR-017](017-user-documentation-lives-in-docs-as-numbered-english-pages.md)).
 

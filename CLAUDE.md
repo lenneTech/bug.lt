@@ -58,9 +58,7 @@ npm run test:types
 # Linting
 npm run lint
 
-# Release (automated via GitHub Actions)
-npm version patch
-git push origin --tags
+# Release: no manual step, semantic-release publishes every push to main (see Release Process)
 ```
 
 ## Environment Setup
