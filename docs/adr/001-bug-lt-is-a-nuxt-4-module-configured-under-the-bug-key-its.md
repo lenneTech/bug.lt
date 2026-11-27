@@ -12,7 +12,9 @@ module ([ADR-015](015-deployed-stages-configure-bug-lt-at-runtime-through-nuxt.m
 
 ## Decision
 
-- The module requires Nuxt `>=4.0.0` (`src/module.ts:90-92`).
+- The module declares Nuxt `>=4.0.0` (`src/module.ts:90-92`); in the default `ui: true` mode `@nuxt/ui` 4.8.1 and
+  later raises the effective minimum to Nuxt 4.1
+  ([ADR-018](018-runtime-dependencies-are-declared-as-caret-ranges-whose.md)).
 - Consumers configure it under the `bug` key (`configKey: 'bug'`, `src/module.ts:89`), "not 'bugLt'" (`CLAUDE.md:35`).
 - `setup` copies the Linear options into `runtimeConfig.bugLt` (server only) and every other option into
   `runtimeConfig.public.bugLt` (`src/module.ts:154-182`). Runtime code reads the options from there.
@@ -28,8 +30,8 @@ reason.
 - [inferred] A short key for the block consumers write by hand, while the runtime config keeps the package-specific
   `bugLt`, so it does not collide with other modules in the shared `runtimeConfig` namespace.
 - [inferred] Nuxt 4 only, because the module was written for Nuxt 4 apps: the package description reads "A
-  comprehensive Nuxt 4 module for bug reporting", and the README lists "Nuxt 4.0+" as a prerequisite
-  (`README.md:322`).
+  comprehensive Nuxt 4 module for bug reporting", and the README listed "Nuxt 4.0+" as a prerequisite
+  (`README.md:322`, "Nuxt 4.1+" since DEV-3107, see ADR-018).
 
 ## Rejected alternatives
 

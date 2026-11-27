@@ -319,7 +319,7 @@ Damit lässt sich `bug.lt` z. B. in Projekten mit **Tailwind CSS v3** (`@nuxtjs/
 
 ## Voraussetzungen
 
-- **Nuxt 4.0+**
+- **Nuxt 4.1+** (`@nuxt/ui` ab 4.8.1, das bug.lt im Standardmodus `ui: true` einbindet, setzt Nuxt 4.1 voraus)
 - **Linear API Key** mit write-Berechtigung
 
 ## Entwicklung

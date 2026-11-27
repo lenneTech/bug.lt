@@ -30,8 +30,9 @@ into their tree. `zod` 4.1.13 turned out to be affected by GHSA-mrhx-c7xc-m3w5 (
 From DEV-3107: a range "würde verhindern, dass sich derselbe Vorgang beim nächsten Advisory wiederholt" (would prevent
 the same thing from happening again with the next advisory). With a range, a consumer picks up the next patched
 version with its own `npm update`/`pnpm update`, without waiting for a bug.lt release. A consumer whose own version
-satisfies the range can share a single copy with the module. The fix shipped as a patch release (no breaking change),
-so consumers that track `latest` received it without any change on their side.
+satisfies the range can share a single copy with the module. The fix ships as a patch release, so consumers that track
+`latest` or `^1.6` receive it without any change on their side; the one group it breaks is described under
+Consequences.
 
 ## Rejected alternatives
 
@@ -51,6 +52,12 @@ so consumers that track `latest` received it without any change on their side.
   lower bound in the same commit.
 - `@nuxt/ui` 4.13.1 needs `@nuxt/kit` ^4.6.4 and, through its optional peers, `vite` ^8. The `nuxt` and
   `@nuxt/schema` devDependencies moved to 4.7.0 for that reason.
+- `@nuxt/ui` 4.7 and later declares `compatibility.nuxt: '>=4.1.0'` (4.2.1 declared `>=4.0.0`), and no patched
+  `@nuxt/ui` supports Nuxt 4.0. An app on Nuxt 4.0.x in the default `ui: true` mode that does not install `@nuxt/ui`
+  itself cannot build with this version: Nuxt disables `@nuxt/ui` as incompatible, so the `#ui` imports fail. Such an
+  app upgrades Nuxt or stays on bug.lt 1.6.10. The developer chose a patch release anyway (DEV-3107, review): every
+  known consumer runs Nuxt 4.3 or newer, and a major release would hold the security fix back from consumers on `^1.6`.
+  The documented minimum is Nuxt 4.1 (`README.md`, `docs/index.md`).
 
 ## Evidence
 
