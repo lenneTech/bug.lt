@@ -15,8 +15,8 @@ before the module's handler could run (DEV-2114). 14b8d6b (2026-06-01, released 
   internal `_` prefix style (`src/module.ts:25-35`, `src/module.ts:98-99`).
 - The server handler is registered with exactly that route (`src/module.ts:237-244`).
 - The client reads the same value from `runtimeConfig.public.bugLt.endpoint`, with a fallback that must equal the module
-  default (`src/runtime/composables/useBugReport.ts:9`, `src/runtime/composables/useBugReport.ts:41-44`; the same in
-  `src/runtime/composables/useBugReport.plain.ts:14`, `src/runtime/composables/useBugReport.plain.ts:65-68`).
+  default (`src/runtime/composables/useBugReport.ts:9`, `src/runtime/composables/useBugReport.ts:45-48`; the same in
+  `src/runtime/composables/useBugReport.plain.ts:14`, `src/runtime/composables/useBugReport.plain.ts:69-72`).
 
 ## Rationale
 
@@ -41,5 +41,5 @@ handler never ran on built/deployed apps." The comment in `src/module.ts:28-32` 
 
 - 14b8d6b (2026-06-01) "fix: bug-report endpoint /api collision (DEV-2114) + BugReportButton hydration (DEV-2017) (#2)"
 - `src/module.ts:25-35`, `src/module.ts:98-99`, `src/module.ts:157`, `src/module.ts:237-244`;
-  `src/runtime/composables/useBugReport.ts:9`, `src/runtime/composables/useBugReport.ts:41-44`
+  `src/runtime/composables/useBugReport.ts:9`, `src/runtime/composables/useBugReport.ts:45-48`
 - `README.md:296-303`; `docs/2.configuration.md:39-44`; `test/module.test.ts:172-196`

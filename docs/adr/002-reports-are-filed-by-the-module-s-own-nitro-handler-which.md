@@ -43,7 +43,7 @@ the module registers in the consuming app.
 - Every consuming app has to run a Nitro server; a purely static build has no handler to file reports.
 - Every new secret option belongs in `runtimeConfig.bugLt`, never in `runtimeConfig.public.bugLt`.
   `test/module.test.ts:220-256` fails when the Linear values appear in the public config.
-- The GraphQL queries follow Linear's schema by hand; a schema change surfaces as "Linear API 400" (`CLAUDE.md:120`).
+- The GraphQL queries follow Linear's schema by hand; a schema change surfaces as "Linear API 400" (`CLAUDE.md:118`).
 
 ## Evidence
 

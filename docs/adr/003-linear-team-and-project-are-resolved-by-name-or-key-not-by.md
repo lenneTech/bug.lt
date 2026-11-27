@@ -41,12 +41,12 @@ Not documented. `CLAUDE.md:30` records the choice ("Team/Project resolution by n
 - Every report costs extra API calls: teams, projects and the team's labels are fetched per report.
 - Labels are matched by name: changing a label name creates a new label in every team that receives a report, and the
   old one stays; a changed color applies only to labels created afterwards.
-- Label operations are scoped to the team and need its `teamId` (`CLAUDE.md:97`).
+- Label operations are scoped to the team and need its `teamId` (`CLAUDE.md:95`).
 
 ## Evidence
 
 - de1090f (2025-09-05) "first commit": `typeToLabelMapping`, `findOrCreateLabel` and the team/project resolution in
   `src/runtime/utils/linearApi.ts`
 - `src/runtime/utils/linearApi.ts:554-599`, `src/runtime/utils/linearApi.ts:607-646`
-- `CLAUDE.md:30`, `CLAUDE.md:85-89`, `CLAUDE.md:94-97`; `README.md` "Automatische Label-Verwaltung";
+- `CLAUDE.md:30`, `CLAUDE.md:83-87`, `CLAUDE.md:92-95`; `README.md` "Automatische Label-Verwaltung";
   `docs/3.linear.md:13-14`, `docs/3.linear.md:21-30`

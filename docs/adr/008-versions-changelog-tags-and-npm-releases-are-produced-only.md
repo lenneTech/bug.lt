@@ -49,5 +49,5 @@ wrong bump, and merging to `main` is the only step a release needs.
   `.github/workflows/semantic-release.yml`
 - 0f58eb3 (2025-09-05) "refactor: simplify release workflow by removing manual version input and unnecessary steps":
   deletes `ci.yml` and `semantic-release.yml`, turns `release.yml` into the semantic-release run on push to `main`
-- `.releaserc.json`; `.github/workflows/release.yml`; `.github/RELEASE_WORKFLOW.md` "Ablauf"; `CLAUDE.md:99-104`;
+- `.releaserc.json`; `.github/workflows/release.yml`; `.github/RELEASE_WORKFLOW.md` "Ablauf"; `CLAUDE.md:97-102`;
   `CONTRIBUTING.md` "Commit Message Format"

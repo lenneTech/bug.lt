@@ -45,7 +45,7 @@ empty commit 160f4d0 (2026-11-09) released 1.6.10 to prove the path.
 ## Consequences
 
 - Renaming `release.yml` breaks publishing until the Trusted Publisher entry on npmjs.com is changed too
-  (`.github/workflows/release.yml:14-15`, `CLAUDE.md:106`).
+  (`.github/workflows/release.yml:14-15`, `CLAUDE.md:104`).
 - The job needs `id-token: write`; a failed exchange shows as `ENONPMTOKEN` (`.github/RELEASE_WORKFLOW.md:39-41`).
 - The job's `GITHUB_TOKEN` pushes the release commit and tag to `main`, which works because `main` is unprotected.
   Protecting `main` needs a new way for the release to push.
@@ -55,4 +55,4 @@ empty commit 160f4d0 (2026-11-09) released 1.6.10 to prove the path.
 
 - f166c7e (2026-11-07) "ci: publish via npm Trusted Publishing (OIDC) instead of NPM_TOKEN (#7) [skip ci]"
 - 160f4d0 (2026-11-09) "fix(release): publish with npm provenance via Trusted Publishing (OIDC)"; `CHANGELOG.md` 1.6.10
-- `.github/workflows/release.yml:8-61`; `.github/RELEASE_WORKFLOW.md:22-41`; `CLAUDE.md:106`
+- `.github/workflows/release.yml:8-61`; `.github/RELEASE_WORKFLOW.md:22-41`; `CLAUDE.md:104`

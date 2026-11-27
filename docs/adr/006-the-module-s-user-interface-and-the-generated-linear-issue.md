@@ -12,21 +12,21 @@ well.
 ## Decision
 
 - The texts of the modal and the form are German, without an i18n layer: "Fehler melden", "Abbrechen", "Senden"
-  (`src/runtime/components/BugReportModal.vue:29`, `src/runtime/components/BugReportModal.vue:59-67`), labels and
+  (`src/runtime/components/BugReportModal.vue:37`, `src/runtime/components/BugReportModal.vue:67-75`), labels and
   validation messages such as "Titel ist erforderlich" (`src/runtime/components/BugReportForm.vue:35`), and the same in
-  the plain variants (`src/runtime/components/plain/BugReportModalPlain.vue:65`,
-  `src/runtime/components/plain/BugReportModalPlain.vue:132-144`).
+  the plain variants (`src/runtime/components/plain/BugReportModalPlain.vue:73`,
+  `src/runtime/components/plain/BugReportModalPlain.vue:140-152`).
 - The Linear issue body uses German headings: "Beschreibung", "Erwartetes Verhalten", "Schritte zur Reproduktion",
   "Technische Details" (`src/runtime/utils/linearApi.ts:391-399`, `src/runtime/utils/linearApi.ts:523`), and times are
   formatted `de-DE` (`src/runtime/utils/linearApi.ts:439`, `src/runtime/components/UserJourneyTimeline.vue:69`).
 - There is no option to switch the language.
 - Until DEV-3107 the submit toasts were English ("Success", "Error", "Bug report submitted successfully"), with no
-  source saying they were meant to be; they are German since then (`src/runtime/composables/useBugReport.ts:50-76`,
-  `src/runtime/composables/useBugReport.plain.ts:76-92`).
+  source saying they were meant to be; they are German since then (`src/runtime/composables/useBugReport.ts:57-74`,
+  `src/runtime/composables/useBugReport.plain.ts:81-95`).
 
 ## Rationale
 
-- `CLAUDE.md:83`: "All UI text is in German as requested for German-only customer base."
+- `CLAUDE.md:81`: "All UI text is in German as requested for German-only customer base."
 - `CHANGELOG.md` 1.0.0: "German language interface for German customers".
 - a42cc9b (2025-11-27): "Restructure Linear issue format with German labels and collapsible sections".
 
@@ -49,5 +49,5 @@ well.
 - de1090f (2025-09-05) "first commit": German form in `src/runtime/components/BugReportForm.vue`, `CLAUDE.md`
   "Internationalization"
 - a42cc9b (2025-11-27) "feat: optimize Linear issue formatting and disable noisy user journey events"
-- `CLAUDE.md:83`; `README.md:22` ("Deutsche Lokalisierung - Vollständig deutsche Benutzeroberfläche");
+- `CLAUDE.md:81`; `README.md:22` ("Deutsche Lokalisierung - Vollständig deutsche Benutzeroberfläche");
   `docs/index.md` ("German user interface"); `CHANGELOG.md` section 1.0.0

@@ -38,7 +38,7 @@ capture into the browser.
 ## Consequences
 
 - The screenshot is a re-rendering of the DOM, not a pixel copy: "Some external images may fail due to CORS - the
-  library uses placeholders for failed images" (`CLAUDE.md:118`).
+  library uses placeholders for failed images" (`CLAUDE.md:116`).
 - It shows the page as the tester sees it, with the tester's session and in-page state, and it costs the server nothing.
 - The report payload grows by the PNG data URL.
 - Bringing a server-side browser back revives the costs listed under Rejected alternatives and needs a new ADR.
@@ -48,5 +48,5 @@ capture into the browser.
 - 13d553a (2025-11-27) "feat: Replace Puppeteer with modern-screenshot for client-side captures": deletes
   `src/runtime/server/api/screenshot.post.ts` and the `httpAuth` option, replaces `puppeteer` with `modern-screenshot`
 - `src/runtime/utils/screenshot.ts:1-58`
-- `CLAUDE.md:21`, `CLAUDE.md:111`, `CLAUDE.md:118`; `README.md` "Screenshot-Funktionalität"; `docs/index.md`;
+- `CLAUDE.md:21`, `CLAUDE.md:109`, `CLAUDE.md:116`; `README.md` "Screenshot-Funktionalität"; `docs/index.md`;
   `docs/5.what-is-captured.md` "Screenshot"; `CHANGELOG.md` 1.4.0

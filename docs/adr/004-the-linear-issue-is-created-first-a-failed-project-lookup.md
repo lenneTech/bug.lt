@@ -7,7 +7,7 @@
 
 Filing a report takes several Linear calls: team, project, label, the issue itself, and for every screenshot or
 attachment a file upload plus an attachment record, which Linear only accepts after the issue exists
-(`CLAUDE.md:96`). Any of these can fail. Since the first commit (de1090f, 2025-09-05) the module treats only the team and
+(`CLAUDE.md:94`). Any of these can fail. Since the first commit (de1090f, 2025-09-05) the module treats only the team and
 the issue as essential.
 
 ## Decision
@@ -22,7 +22,7 @@ the issue as essential.
 
 ## Rationale
 
-- `CLAUDE.md:79`: "Linear API operations are defensive - screenshot/attachment failures don't prevent issue creation."
+- `CLAUDE.md:77`: "Linear API operations are defensive - screenshot/attachment failures don't prevent issue creation."
 - Why the issue has priority: Not documented. [inferred] The report text is what the tester typed and cannot be
   recreated; a missing screenshot can be asked for in the issue, a lost report cannot.
 
@@ -42,4 +42,4 @@ None documented.
 - de1090f (2025-09-05) "first commit": "Create the issue first" and the "continuing without" handlers in
   `src/runtime/utils/linearApi.ts`
 - `src/runtime/utils/linearApi.ts:601-729`; `src/runtime/server/api/bug-report.post.ts:30-42`
-- `CLAUDE.md:79`, `CLAUDE.md:94-97`
+- `CLAUDE.md:77`, `CLAUDE.md:92-95`
