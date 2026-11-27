@@ -14,6 +14,10 @@ import { showToast } from '../utils/plainToast'
 // Fallback must match the module's default `endpoint` option (src/module.ts).
 const DEFAULT_ENDPOINT = '/_bug-lt/report'
 
+// Users get a fixed German message (ADR-006). The technical cause (e.g. `[POST] "/_bug-lt/report": 500 ...`)
+// goes to the console, where developers find it and the next bug report captures it.
+const SUBMIT_FAILED_MESSAGE = 'Die Meldung konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.'
+
 const MODAL_CONTAINER_ID = 'bug-lt-modal'
 
 // Global state for bug reporting (module-scoped singletons shared across the
@@ -71,12 +75,7 @@ export const useBugReport = (): UseBugReportReturn => {
       })
 
       if (!response?.success) {
-        showToast({
-          type: 'error',
-          title: 'Fehler',
-          description: response?.error || 'Die Meldung konnte nicht gesendet werden.',
-        })
-        throw new Error(response?.error || 'Die Meldung konnte nicht gesendet werden.')
+        throw new Error(response?.error || 'Unexpected response from the bug report endpoint')
       }
 
       showToast({
@@ -86,11 +85,12 @@ export const useBugReport = (): UseBugReportReturn => {
       })
     }
     catch (fetchError: any) {
-      error.value = fetchError.message || 'Die Meldung konnte nicht gesendet werden.'
+      console.error('[@lenne.tech/bug.lt] Submitting the bug report failed:', fetchError)
+      error.value = SUBMIT_FAILED_MESSAGE
       showToast({
         type: 'error',
         title: 'Fehler',
-        description: fetchError?.message || 'Die Meldung konnte nicht gesendet werden.',
+        description: SUBMIT_FAILED_MESSAGE,
       })
       throw fetchError
     }
