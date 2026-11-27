@@ -149,8 +149,14 @@ onMounted(() => {
               </h3>
             </template>
             <div class="space-y-3">
+              <label
+                for="demo-input"
+                class="sr-only"
+              >Demo-Eingabe</label>
               <UInput
+                id="demo-input"
                 v-model="testInput"
+                name="demo-input"
                 class="w-full"
                 placeholder="Type something..."
               />
