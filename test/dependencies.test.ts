@@ -13,6 +13,7 @@ const pkg = JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf
 // Lowest version that is free of a known advisory, per runtime dependency.
 const MINIMUM_VERSIONS: Record<string, { version: string, advisory: string }> = {
   '@nuxt/ui': { version: '4.8.1', advisory: 'GHSA-gj2h-2fpw-fhv9' },
+  'zod': { version: '4.6.6', advisory: 'GHSA-mrhx-c7xc-m3w5' },
 }
 
 const CARET_RANGE = /^\^(\d+)\.(\d+)\.(\d+)$/
