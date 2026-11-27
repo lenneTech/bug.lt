@@ -44,6 +44,7 @@ const triggerSubmit = () => {
           color="error"
           variant="soft"
           :title="error"
+          :ui="{ title: 'text-highlighted' }"
           :close-button="{ color: 'error', variant: 'ghost' }"
           @close="clearError"
         />
