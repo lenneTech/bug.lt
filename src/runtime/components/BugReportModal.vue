@@ -14,7 +14,15 @@ const clearError = () => {
 }
 
 const handleSubmit = async (data: BugReportData) => {
-  await submitBugReport(data)
+  try {
+    await submitBugReport(data)
+  }
+  catch {
+    // submitBugReport already showed the error toast and set `error` for the alert.
+    // Swallow the rejection: unhandled, it would replace the whole app with the
+    // Nuxt error page. The modal stays open so the report can be sent again.
+    return
+  }
   emit('close', true)
 }
 
@@ -36,6 +44,7 @@ const triggerSubmit = () => {
           color="error"
           variant="soft"
           :title="error"
+          :ui="{ title: 'text-highlighted' }"
           :close-button="{ color: 'error', variant: 'ghost' }"
           @close="clearError"
         />

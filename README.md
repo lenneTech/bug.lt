@@ -252,7 +252,7 @@ Button, Modal, Formular und Toasts werden mit [`@nuxt/ui`](https://ui.nuxt.com) 
 
 ### `ui: false` (eigenständiger Modus)
 
-Das Modul ist vollständig **self-contained**: eigener Button, eigenes Modal, eigenes Formular und eigene Toasts – komplett **ohne** `@nuxt/ui`-Import. Es wird kein `#ui`-Alias benötigt und `@nuxt/ui` wird **nicht** installiert. Alle Komponenten bringen ihre Styles als `scoped`-CSS mit (Inline-/SVG-Icons), funktionieren also in **jedem** Nuxt-Projekt – unabhängig vom Styling-Stack:
+Das Modul ist vollständig **self-contained**: eigener Button, eigenes Modal, eigenes Formular und eigene Toasts – komplett **ohne** `@nuxt/ui`-Import. Es wird kein `#ui`-Alias benötigt und `@nuxt/ui` wird **nicht** als Nuxt-Modul registriert (als Abhängigkeit von `bug.lt` liegt das Paket trotzdem in `node_modules`). Alle Komponenten bringen ihre Styles als `scoped`-CSS mit (Inline-/SVG-Icons), funktionieren also in **jedem** Nuxt-Projekt – unabhängig vom Styling-Stack:
 
 ```typescript
 export default defineNuxtConfig({
@@ -319,7 +319,7 @@ Damit lässt sich `bug.lt` z. B. in Projekten mit **Tailwind CSS v3** (`@nuxtjs/
 
 ## Voraussetzungen
 
-- **Nuxt 4.0+**
+- **Nuxt 4.1+** (`@nuxt/ui` ab 4.8.1, das bug.lt im Standardmodus `ui: true` einbindet, setzt Nuxt 4.1 voraus)
 - **Linear API Key** mit write-Berechtigung
 
 ## Entwicklung

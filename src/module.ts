@@ -148,6 +148,9 @@ export default defineNuxtModule<ModuleOptions>({
       await installModule('@nuxt/ui')
     }
     // Add runtime config
+    // The options are resolved against `defaults` above. In an app, Nuxt infers the
+    // public runtime config type from those resolved values (all fields required),
+    // while `ModuleOptions` keeps them optional, so the literal is cast to that type.
     nuxt.options.runtimeConfig.public.bugLt = {
       enabled: options.enabled,
       ui: options.ui,
@@ -169,7 +172,7 @@ export default defineNuxtModule<ModuleOptions>({
       maxNetworkRequests: options.maxNetworkRequests,
       userJourney: options.userJourney,
       // Don't expose sensitive data to client: linearApiKey, linearTeamName, linearProjectName
-    }
+    } as typeof nuxt.options.runtimeConfig.public.bugLt
 
     // Add server-side runtime config for sensitive data
     nuxt.options.runtimeConfig.bugLt = {

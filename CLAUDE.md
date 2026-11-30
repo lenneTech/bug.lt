@@ -58,9 +58,7 @@ npm run test:types
 # Linting
 npm run lint
 
-# Release (automated via GitHub Actions)
-npm version patch
-git push origin --tags
+# Release: no manual step, semantic-release publishes every push to main (see Release Process)
 ```
 
 ## Environment Setup
@@ -120,3 +118,15 @@ Publishing uses npm Trusted Publishing (OIDC), no npm token secret: the Trusted 
 **Linear API 400**: Usually missing headers in file upload or incorrect GraphQL schema
 **Labels not created**: Verify team resolution and API permissions
 **Console logs have CSS artifacts**: The consoleLogs utility cleans `%c` styles, but complex logging may need review
+
+## Architecture Decisions
+
+Why the code is built the way it is lives in `docs/adr/` (index: `docs/adr/README.md`), one ADR per
+decision. Before changing architecture, dependencies, the data model, API contracts, permissions or
+infrastructure, check the accepted ADRs there.
+
+- A change that contradicts an accepted ADR is made only when the task explicitly orders that
+  change, or after the developer explicitly approves it; a new ADR then supersedes the old one.
+  Otherwise name the conflict (which ADR, its reason, what would change) and ask.
+- A new decision with lasting consequences gets its ADR in the same change as the code.
+- ADRs are committed: no secrets, credentials or personal data.

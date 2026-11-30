@@ -199,10 +199,10 @@ export const initializeNetworkMonitoring = (): void => {
       shouldCapture: shouldCaptureUrl(urlString),
     }
 
-    return originalXHROpen.call(this, method, url, ...rest)
+    return (originalXHROpen as (...args: unknown[]) => void).call(this, method, url, ...rest)
   }
 
-  XMLHttpRequest.prototype.send = function (body?: Document | XMLHttpRequestBodyInit | null): void {
+  XMLHttpRequest.prototype.send = function (body?: Parameters<XMLHttpRequest['send']>[0]): void {
     const requestInfo = (this as any)._bugLtRequestInfo
 
     if (!requestInfo || !requestInfo.shouldCapture) {
@@ -237,9 +237,9 @@ export const initializeNetworkMonitoring = (): void => {
       const headerString = this.getAllResponseHeaders()
       if (headerString) {
         headerString.split('\r\n').forEach((line) => {
-          const parts = line.split(': ')
-          if (parts.length === 2) {
-            responseHeaders[parts[0]] = parts[1]
+          const [name, value, ...extra] = line.split(': ')
+          if (name !== undefined && value !== undefined && extra.length === 0) {
+            responseHeaders[name] = value
           }
         })
       }

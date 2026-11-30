@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import type { AttachmentFile } from '../../types'
+
+// Names the hidden file input through a <label for>; browsers ignore aria-label for that check
+const fileInputId = useId()
 
 // Standalone (no @nuxt/ui) variant of AttachmentsList for `ui: false` mode.
 
@@ -135,10 +138,16 @@ const removeAttachment = (id: string) => {
       @dragleave="onDragLeave"
       @click="openFileDialog"
     >
+      <label
+        :for="fileInputId"
+        class="buglt-sr-only"
+      >Dateien hochladen</label>
       <input
+        :id="fileInputId"
         ref="fileInput"
         type="file"
         multiple
+        name="attachments"
         :accept="acceptTypes"
         :disabled="disabled"
         class="buglt-hidden"
@@ -256,6 +265,18 @@ const removeAttachment = (id: string) => {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.buglt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .buglt-hidden {

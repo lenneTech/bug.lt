@@ -82,7 +82,7 @@ onMounted(() => {
             <UButton
               color="error"
               variant="outline"
-              @click="openBugReport"
+              @click="openBugReport()"
             >
               Report Bug
             </UButton>
@@ -149,8 +149,14 @@ onMounted(() => {
               </h3>
             </template>
             <div class="space-y-3">
+              <label
+                for="demo-input"
+                class="sr-only"
+              >Demo-Eingabe</label>
               <UInput
+                id="demo-input"
                 v-model="testInput"
+                name="demo-input"
                 class="w-full"
                 placeholder="Type something..."
               />
@@ -181,7 +187,7 @@ onMounted(() => {
               <UButton
                 block
                 color="error"
-                @click="openBugReport"
+                @click="openBugReport()"
               >
                 Open Bug Report
               </UButton>
