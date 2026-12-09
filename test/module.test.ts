@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { addComponent, addImports, addPlugin, addServerHandler, createResolver, installModule } from '@nuxt/kit'
+import { addComponent, addImports, addPlugin, addServerHandler, createResolver } from '@nuxt/kit'
 import module, { type ModuleOptions } from '../src/module'
 
 // Mock @nuxt/kit
@@ -12,17 +12,35 @@ vi.mock('@nuxt/kit', () => ({
   createResolver: vi.fn().mockImplementation(() => ({
     resolve: vi.fn().mockImplementation(path => path),
   })),
-  installModule: vi.fn(),
 }))
 
 // defineNuxtModule is mocked to return the raw definition, so the default export is that object here
 const definition = module as unknown as {
   meta: unknown
+  moduleDependencies: (nuxt: unknown) => Record<string, unknown>
   defaults: ModuleOptions
   setup: (options: ModuleOptions, nuxt: unknown) => Promise<void>
 }
 
 describe('Bug LT Module', () => {
+  // @nuxt/ui 4.7+ declares its own modules (@nuxt/icon, @nuxt/fonts, @nuxtjs/color-mode) as module
+  // dependencies, which only Nuxt's module loading resolves. installModule() inside setup skipped them, and an
+  // app with only bug.lt in `modules` failed to build (ADR-019).
+  describe('moduleDependencies', () => {
+    it('brings @nuxt/ui along by default', () => {
+      expect(definition.moduleDependencies({ options: {} })).toEqual({ '@nuxt/ui': {} })
+      expect(definition.moduleDependencies({ options: { bug: { ui: true } } })).toEqual({ '@nuxt/ui': {} })
+    })
+
+    it('leaves @nuxt/ui out with ui: false', () => {
+      expect(definition.moduleDependencies({ options: { bug: { ui: false } } })).toEqual({})
+    })
+
+    it('leaves @nuxt/ui out when the module is disabled', () => {
+      expect(definition.moduleDependencies({ options: { bug: { enabled: false } } })).toEqual({})
+    })
+  })
+
   it('should have correct meta configuration', () => {
     expect(definition.meta).toEqual({
       name: '@lenne.tech/bug.lt',
@@ -104,8 +122,8 @@ describe('Bug LT Module', () => {
 
   it('should register self-contained components when ui is false', async () => {
     // Mocked @nuxt/kit helpers keep their call history across tests, and an
-    // earlier test calls setup() with `ui: true` (which installs @nuxt/ui).
-    // Reset so the `installModule` assertion below reflects only this test.
+    // earlier test calls setup() with `ui: true`. Reset so the assertions below
+    // reflect only this test.
     vi.clearAllMocks()
 
     const mockNuxt = {
@@ -119,12 +137,10 @@ describe('Bug LT Module', () => {
     }
 
     // ui: false must register the standalone (no @nuxt/ui) variants and the
-    // standalone plugin/composable, and must NOT install @nuxt/ui (issue #5).
+    // standalone plugin/composable (issue #5); @nuxt/ui stays out (moduleDependencies tests).
     const mockOptions: ModuleOptions = { ui: false }
 
     await definition.setup(mockOptions, mockNuxt)
-
-    expect(installModule).not.toHaveBeenCalled()
 
     expect(addComponent).toHaveBeenCalledWith({
       name: 'BugReportButton',

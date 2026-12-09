@@ -5,8 +5,8 @@ import {
   addServerHandler,
   createResolver,
   defineNuxtModule,
-  installModule,
 } from '@nuxt/kit'
+import type { ModuleDependencies, Nuxt } from '@nuxt/schema'
 import { existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -91,6 +91,13 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt: '>=4.0.0',
     },
   },
+  // With `ui: true` the module brings @nuxt/ui along (ADR-009) as a module dependency (ADR-019): only then
+  // does Nuxt also set up the modules @nuxt/ui itself depends on (@nuxt/icon, @nuxt/fonts, @nuxtjs/color-mode),
+  // which `installModule('@nuxt/ui')` inside setup skips since @nuxt/ui 4.7.
+  moduleDependencies(nuxt: Nuxt): ModuleDependencies {
+    const options = (nuxt.options as { bug?: Pick<ModuleOptions, 'enabled' | 'ui'> }).bug
+    return options?.enabled === false || options?.ui === false ? {} : { '@nuxt/ui': {} }
+  },
   // Default configuration options of the Nuxt module
   defaults: {
     enabled: true,
@@ -143,10 +150,6 @@ export default defineNuxtModule<ModuleOptions>({
       }
     }
 
-    // Install @nuxt/ui as dependency (if enabled)
-    if (options.ui) {
-      await installModule('@nuxt/ui')
-    }
     // Add runtime config
     // The options are resolved against `defaults` above. In an app, Nuxt infers the
     // public runtime config type from those resolved values (all fields required),

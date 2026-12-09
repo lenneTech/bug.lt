@@ -1,6 +1,6 @@
 # ADR-009: `@nuxt/ui` is the default UI kit, and the module installs it itself with `installModule` when `ui: true`, so consumers do not register it
 
-**Date:** 2025-09-05 · **Status:** accepted · **Topic:** UI
+**Date:** 2025-09-05 · **Status:** partially superseded by [ADR-019](019-with-ui-true-the-module-declares-nuxt-ui-as-a-module.md) · **Topic:** UI
 **Origin:** reconstructed 2026-11-27 from src/module.ts, README.md, docs/1.getting-started.md, docs/4.usage.md, commit 7ae78df
 
 ## Context
