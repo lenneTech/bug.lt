@@ -53,13 +53,9 @@ Object.defineProperty(window, 'location', {
   writable: true,
 })
 
-Object.defineProperty(window, 'document', {
-  value: {
-    referrer: '',
-    title: 'Test Document',
-  },
-  writable: true,
-})
+// Keep happy-dom's real document, so component tests can mount; only its title and referrer are fixed.
+document.title = 'Test Document'
+Object.defineProperty(document, 'referrer', { value: '', configurable: true })
 
 Object.defineProperty(window, 'screen', {
   value: {
