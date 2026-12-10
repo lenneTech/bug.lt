@@ -31,5 +31,5 @@ Angular apps get the same reporter from `@lenne.tech/ng-base/bug`, see the ng-ba
 
 ## Requirements
 
-- Nuxt 4.0 or newer
+- Nuxt 4.1 or newer (`@nuxt/ui` 4.8.1 and later, which the default `ui: true` mode installs, requires it)
 - A Linear API key with write access

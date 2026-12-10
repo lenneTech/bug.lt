@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { nextTick, ref } from 'vue'
 import { useBugReport } from '../composables/useBugReport'
 import type { BugReportData } from '../types'
 import BugReportForm from './BugReportForm.vue'
@@ -8,13 +8,25 @@ const emit = defineEmits<{ close: [boolean] }>()
 
 const { submitBugReport, isSubmitting, error } = useBugReport()
 const formRef = ref<InstanceType<typeof BugReportForm> | null>(null)
+const alertRef = ref<{ $el?: HTMLElement } | null>(null)
 
 const clearError = () => {
   error.value = null
 }
 
 const handleSubmit = async (data: BugReportData) => {
-  await submitBugReport(data)
+  try {
+    await submitBugReport(data)
+  }
+  catch {
+    // submitBugReport already showed the error toast and set `error` for the alert.
+    // Swallow the rejection: unhandled, it would replace the whole app with the
+    // Nuxt error page. The modal stays open so the report can be sent again.
+    // The alert takes the focus: the disabled submit button dropped it, and a screen reader reads the alert.
+    await nextTick()
+    alertRef.value?.$el?.focus()
+    return
+  }
   emit('close', true)
 }
 
@@ -33,9 +45,13 @@ const triggerSubmit = () => {
       <div class="space-y-4 w-full">
         <UAlert
           v-if="error"
+          ref="alertRef"
+          role="alert"
+          tabindex="-1"
           color="error"
           variant="soft"
           :title="error"
+          :ui="{ title: 'text-highlighted' }"
           :close-button="{ color: 'error', variant: 'ghost' }"
           @close="clearError"
         />

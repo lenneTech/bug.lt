@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { addComponent, addImports, addPlugin, addServerHandler, createResolver, installModule } from '@nuxt/kit'
+import { addComponent, addImports, addPlugin, addServerHandler, createResolver } from '@nuxt/kit'
 import module, { type ModuleOptions } from '../src/module'
 
 // Mock @nuxt/kit
@@ -12,12 +12,37 @@ vi.mock('@nuxt/kit', () => ({
   createResolver: vi.fn().mockImplementation(() => ({
     resolve: vi.fn().mockImplementation(path => path),
   })),
-  installModule: vi.fn(),
 }))
 
+// defineNuxtModule is mocked to return the raw definition, so the default export is that object here
+const definition = module as unknown as {
+  meta: unknown
+  moduleDependencies: (nuxt: unknown) => Record<string, unknown>
+  defaults: ModuleOptions
+  setup: (options: ModuleOptions, nuxt: unknown) => Promise<void>
+}
+
 describe('Bug LT Module', () => {
+  // @nuxt/ui 4.7+ declares its own modules (@nuxt/icon, @nuxt/fonts, @nuxtjs/color-mode) as module
+  // dependencies, which only Nuxt's module loading resolves. installModule() inside setup skipped them, and an
+  // app with only bug.lt in `modules` failed to build (ADR-019).
+  describe('moduleDependencies', () => {
+    it('brings @nuxt/ui along by default', () => {
+      expect(definition.moduleDependencies({ options: {} })).toEqual({ '@nuxt/ui': {} })
+      expect(definition.moduleDependencies({ options: { bug: { ui: true } } })).toEqual({ '@nuxt/ui': {} })
+    })
+
+    it('leaves @nuxt/ui out with ui: false', () => {
+      expect(definition.moduleDependencies({ options: { bug: { ui: false } } })).toEqual({})
+    })
+
+    it('leaves @nuxt/ui out when the module is disabled', () => {
+      expect(definition.moduleDependencies({ options: { bug: { enabled: false } } })).toEqual({})
+    })
+  })
+
   it('should have correct meta configuration', () => {
-    expect(module.meta).toEqual({
+    expect(definition.meta).toEqual({
       name: '@lenne.tech/bug.lt',
       configKey: 'bug',
       compatibility: {
@@ -27,7 +52,7 @@ describe('Bug LT Module', () => {
   })
 
   it('should have correct default options', () => {
-    expect(module.defaults).toEqual({
+    expect(definition.defaults).toEqual({
       enabled: true,
       ui: true,
       endpoint: '/_bug-lt/report',
@@ -82,7 +107,7 @@ describe('Bug LT Module', () => {
       ui: true,
     }
 
-    await module.setup(mockOptions, mockNuxt)
+    await definition.setup(mockOptions, mockNuxt)
 
     expect(addComponent).toHaveBeenCalledWith({
       name: 'BugReportButton',
@@ -97,8 +122,8 @@ describe('Bug LT Module', () => {
 
   it('should register self-contained components when ui is false', async () => {
     // Mocked @nuxt/kit helpers keep their call history across tests, and an
-    // earlier test calls setup() with `ui: true` (which installs @nuxt/ui).
-    // Reset so the `installModule` assertion below reflects only this test.
+    // earlier test calls setup() with `ui: true`. Reset so the assertions below
+    // reflect only this test.
     vi.clearAllMocks()
 
     const mockNuxt = {
@@ -112,12 +137,10 @@ describe('Bug LT Module', () => {
     }
 
     // ui: false must register the standalone (no @nuxt/ui) variants and the
-    // standalone plugin/composable, and must NOT install @nuxt/ui (issue #5).
+    // standalone plugin/composable (issue #5); @nuxt/ui stays out (moduleDependencies tests).
     const mockOptions: ModuleOptions = { ui: false }
 
-    await module.setup(mockOptions, mockNuxt)
-
-    expect(installModule).not.toHaveBeenCalled()
+    await definition.setup(mockOptions, mockNuxt)
 
     expect(addComponent).toHaveBeenCalledWith({
       name: 'BugReportButton',
@@ -154,7 +177,7 @@ describe('Bug LT Module', () => {
     // Pass `ui: true` explicitly to mirror the resolved default option.
     const mockOptions: ModuleOptions = { ui: true }
 
-    await module.setup(mockOptions, mockNuxt)
+    await definition.setup(mockOptions, mockNuxt)
 
     expect(addImports).toHaveBeenCalledWith({
       name: 'useBugReport',
@@ -177,7 +200,7 @@ describe('Bug LT Module', () => {
     // so pass the endpoint explicitly to mirror the resolved default option.
     const mockOptions: ModuleOptions = { endpoint: '/_bug-lt/report' }
 
-    await module.setup(mockOptions, mockNuxt)
+    await definition.setup(mockOptions, mockNuxt)
 
     // Route must come from options.endpoint (off `/api/` to dodge consumer proxies),
     // not the old hardcoded `/api/bug-report`.
@@ -202,7 +225,7 @@ describe('Bug LT Module', () => {
     // Pass `ui: true` explicitly to mirror the resolved default option.
     const mockOptions: ModuleOptions = { ui: true }
 
-    await module.setup(mockOptions, mockNuxt)
+    await definition.setup(mockOptions, mockNuxt)
 
     expect(addPlugin).toHaveBeenCalledWith({
       src: './runtime/plugins/bug-lt',
@@ -230,7 +253,7 @@ describe('Bug LT Module', () => {
       buttonColor: '#ff0000',
     }
 
-    await module.setup(mockOptions, mockNuxt)
+    await definition.setup(mockOptions, mockNuxt)
 
     // Public config should not expose sensitive data
     expect(mockNuxt.options.runtimeConfig.public.bugLt).toEqual({
@@ -264,7 +287,7 @@ describe('Bug LT Module', () => {
       position: 'bottom-left',
     }
 
-    await module.setup(mockOptions, mockNuxt)
+    await definition.setup(mockOptions, mockNuxt)
 
     expect(mockNuxt.options.runtimeConfig.bugLt).toEqual({
       linearApiKey: undefined,
@@ -286,7 +309,7 @@ describe('Bug LT Module', () => {
 
     const mockOptions: ModuleOptions = {}
 
-    await module.setup(mockOptions, mockNuxt)
+    await definition.setup(mockOptions, mockNuxt)
 
     expect(createResolver).toHaveBeenCalledWith(expect.any(String))
   })

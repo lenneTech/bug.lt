@@ -35,7 +35,7 @@ export const getBrowserInfo = (): BrowserInfo => {
     },
     browser: systemInfo?.browser || { name: 'Unknown', version: 'Unknown' },
     os: systemInfo?.os || { name: 'Unknown', version: 'Unknown' },
-    languages: systemInfo?.languages || [navigator.language] as string[],
+    languages: systemInfo?.languages ? [...systemInfo.languages] : [navigator.language],
     timezone: systemInfo?.timezone || 'Unknown',
     timestamp: new Date().toISOString(),
     performance: performanceInfo || undefined,

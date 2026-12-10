@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, useId } from 'vue'
 import type { AttachmentFile } from '../types'
+
+// Names the hidden file input through a <label for>; browsers ignore aria-label for that check
+const fileInputId = useId()
 
 interface Props {
   attachments: AttachmentFile[]
@@ -141,10 +144,16 @@ const getFileIcon = (type: string) => {
       @dragleave="onDragLeave"
       @click="openFileDialog"
     >
+      <label
+        :for="fileInputId"
+        class="sr-only"
+      >Dateien hochladen</label>
       <input
+        :id="fileInputId"
         ref="fileInput"
         type="file"
         multiple
+        name="attachments"
         :accept="acceptTypes"
         :disabled="disabled"
         class="hidden"

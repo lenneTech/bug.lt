@@ -9,6 +9,10 @@ import { getUserInteractions } from '../utils/userInteractions'
 // Fallback must match the module's default `endpoint` option (src/module.ts).
 const DEFAULT_ENDPOINT = '/_bug-lt/report'
 
+// Users get a fixed German message (ADR-006). The technical cause (e.g. `[POST] "/_bug-lt/report": 500 ...`)
+// goes to the console, where developers find it and the next bug report captures it.
+const SUBMIT_FAILED_MESSAGE = 'Die Meldung konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.'
+
 // Global state for bug reporting
 const isSubmitting = ref<boolean>(false)
 const error = ref<string | null>(null)
@@ -47,30 +51,24 @@ export const useBugReport = (): UseBugReportReturn => {
       })
 
       if (!response?.success) {
-        toast.add({
-          icon: 'i-bi-x-circle',
-          title: 'Error',
-          description: response?.error || 'Failed to submit bug report',
-          color: 'error',
-          duration: 7000,
-        })
-        throw new Error(response?.error || 'Failed to submit bug report')
+        throw new Error(response?.error || 'Unexpected response from the bug report endpoint')
       }
 
       toast.add({
         icon: 'i-bi-check-circle',
-        title: 'Success',
-        description: 'Bug report submitted successfully',
+        title: 'Gesendet',
+        description: 'Vielen Dank, Ihre Meldung wurde übermittelt.',
         color: 'success',
         duration: 5000,
       })
     }
     catch (fetchError: any) {
-      error.value = fetchError.message || 'Failed to submit bug report'
+      console.error('[@lenne.tech/bug.lt] Submitting the bug report failed:', fetchError)
+      error.value = SUBMIT_FAILED_MESSAGE
       toast.add({
         icon: 'i-bi-x-circle',
-        title: 'Error',
-        description: fetchError?.message || 'Failed to submit bug report',
+        title: 'Fehler',
+        description: SUBMIT_FAILED_MESSAGE,
         color: 'error',
         duration: 7000,
       })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useBugReport } from '../../composables/useBugReport.plain'
 import type { BugReportData } from '../../types'
 import BugReportFormPlain from './BugReportFormPlain.vue'
@@ -12,6 +12,7 @@ const emit = defineEmits<{ close: [boolean] }>()
 
 const { submitBugReport, isSubmitting, error } = useBugReport()
 const formRef = ref<InstanceType<typeof BugReportFormPlain> | null>(null)
+const alertRef = ref<HTMLElement | null>(null)
 
 const clearError = () => {
   error.value = null
@@ -22,7 +23,18 @@ const close = (submitted: boolean) => {
 }
 
 const handleSubmit = async (data: BugReportData) => {
-  await submitBugReport(data)
+  try {
+    await submitBugReport(data)
+  }
+  catch {
+    // submitBugReport already showed the error toast and set `error` for the alert.
+    // Swallow the rejection: unhandled, it would replace the whole app with the
+    // Nuxt error page. The modal stays open so the report can be sent again.
+    // The alert takes the focus: the disabled submit button dropped it, and a screen reader reads the alert.
+    await nextTick()
+    alertRef.value?.focus()
+    return
+  }
   close(true)
 }
 
@@ -90,7 +102,10 @@ onBeforeUnmount(() => {
       <div class="buglt-dialog__body">
         <div
           v-if="error"
+          ref="alertRef"
           class="buglt-alert"
+          role="alert"
+          tabindex="-1"
         >
           <span class="buglt-alert__text">{{ error }}</span>
           <button

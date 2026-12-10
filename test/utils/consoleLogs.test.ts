@@ -53,7 +53,7 @@ describe('Console Logging Utils', () => {
     console.log('Message', 123, { key: 'value' }, true)
 
     const logs = getConsoleLogs(1)
-    expect(logs[0].message).toEqual(['Message', '123', '{\n  "key": "value"\n}', 'true'])
+    expect(logs[0]?.message).toEqual(['Message', '123', '{\n  "key": "value"\n}', 'true'])
   })
 
   it('should respect limit parameter', () => {
@@ -81,8 +81,8 @@ describe('Console Logging Utils', () => {
     // Verify the logs are captured
     const logs = getConsoleLogs(2)
     expect(logs).toHaveLength(2)
-    expect(logs[0].message).toEqual(['Test message'])
-    expect(logs[1].message).toEqual(['Test warning'])
+    expect(logs[0]?.message).toEqual(['Test message'])
+    expect(logs[1]?.message).toEqual(['Test warning'])
 
     logSpy.mockRestore()
     warnSpy.mockRestore()
@@ -95,9 +95,9 @@ describe('Console Logging Utils', () => {
     console.error('Error occurred:', error)
 
     const logs = getConsoleLogs(1)
-    expect(logs[0].level).toBe('error')
-    expect(logs[0].message).toEqual(['Error occurred:', 'Test error'])
-    expect(logs[0].stack).toBeDefined()
-    expect(logs[0].stack).toContain('Error: Test error')
+    expect(logs[0]?.level).toBe('error')
+    expect(logs[0]?.message).toEqual(['Error occurred:', 'Test error'])
+    expect(logs[0]?.stack).toBeDefined()
+    expect(logs[0]?.stack).toContain('Error: Test error')
   })
 })

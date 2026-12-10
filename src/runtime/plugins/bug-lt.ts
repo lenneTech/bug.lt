@@ -6,7 +6,7 @@ import { initializeErrorBoundary } from '../utils/errorBoundary'
 import { initializeUserJourneyTracking } from '../utils/userInteractions'
 import BugReportButton from '../components/BugReportButton.vue'
 import BugReportModal from '../components/BugReportModal.vue'
-import type { BugReportConfig, ErrorInfo } from '~/src/runtime/types'
+import type { BugReportConfig, ErrorInfo } from '../types'
 
 export default defineNuxtPlugin({
   setup(nuxtApp) {
