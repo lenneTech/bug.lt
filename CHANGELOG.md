@@ -4,6 +4,41 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/) and uses [Conventional Commits](https://conventionalcommits.org/).
 
+## [1.6.11](https://github.com/lenneTech/bug.lt/compare/v1.6.10...v1.6.11) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* announce a failed submit to screen readers and keep the focus in the dialog ([5998aa2](https://github.com/lenneTech/bug.lt/commit/5998aa2c2136e39fc300a2dd5dd47e48eee80b06))
+* declare @nuxt/ui as a module dependency instead of installing it ([b7e554a](https://github.com/lenneTech/bug.lt/commit/b7e554a7a1d9961818c91a78500345480d026db6))
+* **deps:** declare runtime dependencies as ranges, require @nuxt/ui >= 4.8.1 ([fef2194](https://github.com/lenneTech/bug.lt/commit/fef2194e99ed2530b2df3b140c7e04841f6c6027))
+* **deps:** require zod >= 4.6.6 (GHSA-mrhx-c7xc-m3w5) ([5471f0d](https://github.com/lenneTech/bug.lt/commit/5471f0d28d6b25908120d503bd67b13f128cdf7a))
+* keep the report modal open when submitting fails ([05c3f8b](https://github.com/lenneTech/bug.lt/commit/05c3f8bd64fc83af7d7116641d7f9198689115ab))
+* label the hidden attachment file input ([0779a01](https://github.com/lenneTech/bug.lt/commit/0779a01d718db0e81c03574d1afad6693c57d557))
+* raise the contrast of the failed-submit alert ([30dba54](https://github.com/lenneTech/bug.lt/commit/30dba54a791ca5448f5ef596d465cb91b40ab892))
+* show a German message when submitting the report fails ([c68c3e8](https://github.com/lenneTech/bug.lt/commit/c68c3e86ed0a38761c28bd5ba77b65a518c29ecf))
+* show the submit toasts and the submit error in German ([eca254a](https://github.com/lenneTech/bug.lt/commit/eca254a44964a148ef1057711ddb2109c2fe1647))
+* **types:** resolve vue-tsc errors in the runtime code ([78d5b01](https://github.com/lenneTech/bug.lt/commit/78d5b01a6c8d1b4851d4762e77265669e8800cc1))
+
+### 📚 Documentation
+
+* **adr:** accept ADR-019 ([44a231a](https://github.com/lenneTech/bug.lt/commit/44a231a327b54c8e912f35667aebee1627579c0b))
+* **adr:** correct line citations moved by later commits ([a7c7214](https://github.com/lenneTech/bug.lt/commit/a7c7214cc49b758d80cfbf90e211d145f48c9b0b))
+* **adr:** reconstruct architecture decisions ([71a1386](https://github.com/lenneTech/bug.lt/commit/71a13864f636028d60212ebc3e90570311c41bd0))
+* **adr:** runtime dependencies are caret ranges above known advisories ([7f67a81](https://github.com/lenneTech/bug.lt/commit/7f67a815143eccf77d5fbfb8fb639c0ba0df4447))
+* describe only the semantic-release path, update ADR-006/008 notes ([e9e9672](https://github.com/lenneTech/bug.lt/commit/e9e96725229f5db4949ace725fd20581e0c803a6))
+* follow the new docs convention ([#8](https://github.com/lenneTech/bug.lt/issues/8)) ([93f156d](https://github.com/lenneTech/bug.lt/commit/93f156d3f1a010c70911e4c9488def1431d0c333))
+* **README:** require Nuxt 4.1 for the default ui: true mode ([5550559](https://github.com/lenneTech/bug.lt/commit/5550559b143bb0fe7c38fc5f4825fbbb424e2473))
+* ui:false does not register @nuxt/ui, but still installs the package ([4bdea7a](https://github.com/lenneTech/bug.lt/commit/4bdea7a83157c081527ddd6741d9de9c355bdd67))
+
+### ✅ Tests
+
+* cover the failed-submit path of both composables and modals ([d17c613](https://github.com/lenneTech/bug.lt/commit/d17c613d9e03feeb895773edee447def274c426e)), closes [#ui](https://github.com/lenneTech/bug.lt/issues/ui)
+* resolve vue-tsc errors in the test suite ([79b24fd](https://github.com/lenneTech/bug.lt/commit/79b24fdf7b26a119acc090a29423b20ec8a142a7))
+
+### 🏗️ Build System
+
+* **deps:** re-resolve package-lock.json for a consistent tree ([1e5024d](https://github.com/lenneTech/bug.lt/commit/1e5024d5daea79573608af7f5f9752831246710c))
+
 ## [1.6.10](https://github.com/lenneTech/bug.lt/compare/v1.6.9...v1.6.10) (2026-11-09)
 
 ### 🐛 Bug Fixes
