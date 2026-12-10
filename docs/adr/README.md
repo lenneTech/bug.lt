@@ -54,5 +54,5 @@ state, or a feature that follows an existing decision.
 | [016](016-npm-releases-are-published-through-npm-trusted-publishing.md) | 2026-11-07 | npm releases are published through npm Trusted Publishing (OIDC) with provenance from `release.yml`, without an `NPM_TOKEN` and without a fallback to one | accepted |
 | [017](017-user-documentation-lives-in-docs-as-numbered-english-pages.md) | 2026-11-25 | User documentation lives in `docs/` as numbered English pages in the docs.lennetech.app convention and changes in the same pull request as the code | accepted |
 | [018](018-runtime-dependencies-are-declared-as-caret-ranges-whose.md) | 2026-11-27 | Runtime dependencies are declared as caret ranges whose lower bound is the lowest version free of known advisories, not as exact pins | accepted |
-| [019](019-with-ui-true-the-module-declares-nuxt-ui-as-a-module.md) | 2026-12-09 | With `ui: true` the module declares `@nuxt/ui` as a module dependency (`moduleDependencies`) instead of installing it in `setup` | proposed |
+| [019](019-with-ui-true-the-module-declares-nuxt-ui-as-a-module.md) | 2026-12-09 | With `ui: true` the module declares `@nuxt/ui` as a module dependency (`moduleDependencies`) instead of installing it in `setup` | accepted |
 <!-- adr-index:end -->

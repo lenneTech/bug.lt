@@ -1,6 +1,6 @@
 # ADR-019: With `ui: true` the module declares `@nuxt/ui` as a module dependency (`moduleDependencies`) instead of installing it in `setup`
 
-**Date:** 2026-12-09 · **Status:** proposed · **Topic:** UI
+**Date:** 2026-12-09 · **Status:** accepted · **Topic:** UI
 **Supersedes:** [ADR-009](009-nuxt-ui-is-the-default-ui-kit-and-the-module-installs-it.md) (partially)
 **Origin:** review of PR #9 (DEV-3107), 2026-12-09
 
