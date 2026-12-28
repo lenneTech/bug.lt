@@ -1,6 +1,6 @@
 # ADR-015: Deployed stages configure bug.lt at runtime through `NUXT_BUG_LT_*` and `NUXT_PUBLIC_BUG_LT_*`; `process.env` in `nuxt.config.ts` is for local development only
 
-**Date:** 2026-09-11 · **Status:** accepted · **Topic:** Configuration
+**Date:** 2026-09-11 · **Status:** partially superseded by [ADR-020](020-enabled-is-read-at-runtime-nuxt-public-bug-lt-enabled-and.md) · **Topic:** Configuration
 **Origin:** reconstructed 2026-11-27 from commits a779a27 and b4f9356, README.md, docs/1.getting-started.md, docs/3.linear.md
 
 ## Context

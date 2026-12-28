@@ -22,6 +22,7 @@ let mockRuntimeConfig = {
     linearTeamName: 'Test Team',
     linearProjectName: 'Test Project',
   },
+  public: { bugLt: { enabled: true } },
 }
 
 // Mock the imports file
@@ -39,6 +40,19 @@ describe('bug-report API handler', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
+  })
+
+  it('should answer 404 when switched off at runtime', async () => {
+    const enabledConfig = mockRuntimeConfig
+    mockRuntimeConfig = { ...enabledConfig, public: { bugLt: { enabled: false } } }
+    try {
+      await expect(bugReportHandler(mockEvent)).rejects.toMatchObject({ statusCode: 404 })
+      expect(readBody).not.toHaveBeenCalled()
+      expect(createLinearIssueFromBugReport).not.toHaveBeenCalled()
+    }
+    finally {
+      mockRuntimeConfig = enabledConfig
+    }
   })
 
   it('should create issue successfully', async () => {
@@ -81,6 +95,7 @@ describe('bug-report API handler', () => {
         linearTeamName: 'Test Team',
         linearProjectName: 'Test Project',
       },
+      public: { bugLt: { enabled: true } },
     } as any
 
     await expect(bugReportHandler(mockEvent)).rejects.toThrow()
@@ -97,6 +112,7 @@ describe('bug-report API handler', () => {
         linearTeamName: 'Test Team',
         linearProjectName: 'Test Project',
       },
+      public: { bugLt: { enabled: true } },
     }
   })
 

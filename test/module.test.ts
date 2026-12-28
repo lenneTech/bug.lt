@@ -96,6 +96,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     // setup() is called directly here, bypassing defineNuxtModule's default merge,
@@ -134,6 +135,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     // ui: false must register the standalone (no @nuxt/ui) variants and the
@@ -172,6 +174,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     // Pass `ui: true` explicitly to mirror the resolved default option.
@@ -194,6 +197,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     // setup() is called directly here, bypassing defineNuxtModule's default merge,
@@ -220,6 +224,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     // Pass `ui: true` explicitly to mirror the resolved default option.
@@ -242,6 +247,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     const mockOptions: ModuleOptions = {
@@ -258,6 +264,7 @@ describe('Bug LT Module', () => {
     // Public config should not expose sensitive data
     expect(mockNuxt.options.runtimeConfig.public.bugLt).toEqual({
       ...mockOptions,
+      enabled: true,
       linearApiKey: undefined, // Should be undefined in public config
       linearProjectName: undefined, // Should be undefined in public config
       linearTeamName: undefined, // Should be undefined in public config
@@ -280,6 +287,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     const mockOptions: ModuleOptions = {
@@ -305,6 +313,7 @@ describe('Bug LT Module', () => {
         },
         modules: [],
       },
+      hook: vi.fn(),
     }
 
     const mockOptions: ModuleOptions = {}
@@ -356,5 +365,38 @@ describe('Bug LT Module', () => {
       const options: ModuleOptions = { theme }
       expect(options.theme).toBe(theme)
     })
+  })
+
+  it('should keep a runtime default for `enabled` set by the app', async () => {
+    const mockNuxt = {
+      options: { modules: [], runtimeConfig: { public: { bugLt: { enabled: false } } } },
+      hook: vi.fn(),
+    }
+
+    await (module as any).setup({ ui: false }, mockNuxt)
+
+    expect(mockNuxt.options.runtimeConfig.public.bugLt.enabled).toBe(false)
+    expect(addPlugin).toHaveBeenCalled()
+  })
+
+  it('should not let pages fetch the browser setup ahead', async () => {
+    const mockNuxt = { options: { modules: [], runtimeConfig: { public: {} } }, hook: vi.fn() }
+
+    await (module as any).setup({ ui: false }, mockNuxt)
+
+    const [name, handler] = mockNuxt.hook.mock.calls[0]!
+    expect(name).toBe('build:manifest')
+    const manifest = {
+      entry: {
+        dynamicImports: [
+          'pages/index.vue',
+          '../node_modules/@lenne.tech/bug.lt/dist/runtime/setup/bug-lt.js',
+          '../node_modules/@lenne.tech/bug.lt/dist/runtime/setup/bug-lt.plain.js',
+        ],
+      },
+      chunk: {},
+    }
+    handler(manifest)
+    expect(manifest.entry.dynamicImports).toEqual(['pages/index.vue'])
   })
 })

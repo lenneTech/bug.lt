@@ -4,6 +4,7 @@ import { useOverlay } from '#ui/composables/useOverlay'
 import { useToast } from '#ui/composables/useToast'
 import { useRuntimeConfig } from '#imports'
 import BugReportModal from '../components/BugReportModal.vue'
+import { isBugLtEnabled } from '../utils/enabled'
 import { getUserInteractions } from '../utils/userInteractions'
 
 // Fallback must match the module's default `endpoint` option (src/module.ts).
@@ -25,6 +26,11 @@ export const useBugReport = (): UseBugReportReturn => {
   const toast = useToast()
 
   const openModal = async (errorInfo?: ErrorInfo) => {
+    // Switched off on this stage: the report route answers 404, so offer no form
+    if (!isBugLtEnabled(useRuntimeConfig().public)) {
+      return
+    }
+
     if (errorInfo) {
       lastError.value = errorInfo
     }

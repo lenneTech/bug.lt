@@ -25,6 +25,7 @@ export default defineConfig({
     alias: {
       '~': new URL('./', import.meta.url).pathname,
       '@': new URL('./', import.meta.url).pathname,
+      '#app': new URL('./test/mocks/app.ts', import.meta.url).pathname,
       '#imports': new URL('./test/mocks/imports.ts', import.meta.url).pathname,
       '#ui': new URL('./test/mocks/ui', import.meta.url).pathname,
     },

@@ -41,7 +41,7 @@ export default defineNuxtConfig({
   ],
   bug: {
     // Module Control
-    enabled: true, // false deaktiviert das komplette Modul
+    enabled: true, // false lässt das komplette Modul beim Bauen weg (pro Stage umschalten: siehe „Pro Stage ein- und ausschalten“)
     ui: true, // false = eigenständiger Modus ohne @nuxt/ui (siehe unten)
 
     // Server-Endpunkt für den Bug-Report (Server-Handler + Client-`$fetch`).
@@ -128,10 +128,10 @@ Co. — die Werte kommen pro Request aus `runtimeConfig.bugLt`.
 
 Zwei Fallstricke, die in der Praxis Zeit gekostet haben:
 
-- **`enabled` ist ein Build-Time-Flag.** `enabled: process.env.IRGENDWAS !==
-  'production'` wertet im Container-Build gegen eine leere Variable aus und ist
-  damit immer `true`. Wer den Button pro Stage ein- und ausschalten will, nimmt
-  zur Laufzeit `NUXT_PUBLIC_BUG_LT_AUTO_SHOW=false` — das greift ohne Rebuild.
+- **`enabled` im `bug:`-Block wird beim Bauen gelesen.** `enabled:
+  process.env.IRGENDWAS !== 'production'` wertet im Container-Build gegen eine
+  leere Variable aus und ist damit immer `true`. Pro Stage schaltet
+  `NUXT_PUBLIC_BUG_LT_ENABLED` (nächster Abschnitt).
 - **Alte Variablennamen bleiben still liegen.** Wird ein Projekt von
   `NUXT_LINEAR_*` auf `NUXT_BUG_LT_*` umgestellt, muss das auf **jeder** Stage
   passieren. Eine Stage mit den alten Namen liest niemand mehr, meldet aber
@@ -139,6 +139,42 @@ Zwei Fallstricke, die in der Praxis Zeit gekostet haben:
 
 `NUXT_BUG_LT_LINEAR_API_KEY` ist ein Linear Personal Access Token mit
 Schreibrechten auf den gesamten Workspace. Auf jeder Stage als Secret ablegen.
+
+### Pro Stage ein- und ausschalten
+
+`enabled` wirkt zur Laufzeit, ohne neuen Build:
+
+```bash
+NUXT_PUBLIC_BUG_LT_ENABLED=false
+```
+
+Auf einer Stage mit `false` lädt der Browser den Code des Moduls nicht, es
+zeichnet nichts auf, der Button erscheint nicht, und die Report-Route antwortet
+404. Als eingeschaltet zählt nur `true`. `NUXT_PUBLIC_BUG_LT_AUTO_SHOW=false`
+blendet dagegen nur den Button aus, aufgezeichnet wird weiter.
+
+Ein eigener Button, der `openModal()` aus `useBugReport()` aufruft, bewirkt auf
+einer ausgeschalteten Stage nichts. Er lässt sich dort über
+`useRuntimeConfig().public.bugLt.enabled` ausblenden.
+
+Vorgerenderte Seiten (`nuxt generate`, `prerender` in den Route Rules) behalten
+den Wert aus dem Build. Die Variable schaltet dort nur die Report-Route.
+
+Soll das Modul überall aus sein, bis eine Stage es einschaltet, gehört der
+Standard in die `runtimeConfig`:
+
+```typescript
+export default defineNuxtConfig({
+  modules: ['@lenne.tech/bug.lt'],
+  runtimeConfig: { public: { bugLt: { enabled: false } } },
+})
+```
+
+Dazu auf der Stage `NUXT_PUBLIC_BUG_LT_ENABLED=true`. `bug: { enabled: false }`
+eignet sich dafür nicht: Damit fehlt das Modul im Build und lässt sich nicht
+mehr einschalten. Wer `<BugReportButton>` selbst in eine Seite einbaut, lädt den
+Code dieser Komponente mit der Seite; sichtbar ist der Button nur, wenn das
+Modul eingeschaltet ist.
 
 ## Verwendung
 
@@ -272,7 +308,7 @@ Damit lässt sich `bug.lt` z. B. in Projekten mit **Tailwind CSS v3** (`@nuxtjs/
 
 | Option                  | Typ       | Standard            | Beschreibung                                          |
 |-------------------------|-----------|---------------------|-------------------------------------------------------|
-| `enabled`               | `boolean` | `true`              | Komplettes Modul aktivieren                           |
+| `enabled`               | `boolean` | `true`              | Komplettes Modul aktivieren; `false` lässt es beim Bauen weg, pro Stage mit `NUXT_PUBLIC_BUG_LT_ENABLED` |
 | `ui`                    | `boolean` | `true`              | `true`: nutzt @nuxt/ui · `false`: eigenständiger Modus ohne @nuxt/ui (siehe Abschnitt „UI-Modi" oben) |
 | `endpoint`              | `string`  | `'/_bug-lt/report'` | Server-Route für den Bug-Report (siehe Hinweis unten) |
 | `linearApiKey`          | `string`  | -                   | Linear API Key (erforderlich)                         |

@@ -12,7 +12,13 @@ import { join } from 'node:path'
 
 // Module options TypeScript interface definition
 export interface ModuleOptions {
-  // Module Control
+  /**
+   * `false` leaves the module out of the build entirely. Otherwise this is the default of
+   * `runtimeConfig.public.bugLt.enabled`, which each stage can override at runtime with
+   * `NUXT_PUBLIC_BUG_LT_ENABLED`. For "off unless a stage switches it on", set
+   * `runtimeConfig.public.bugLt.enabled: false` in `nuxt.config.ts` instead of this option.
+   * @defaultValue `true`
+   */
   enabled?: boolean
 
   /**
@@ -83,6 +89,9 @@ export interface ModuleOptions {
 
 }
 
+/** Manifest key of the lazily loaded browser setup (src/runtime/setup). */
+const SETUP_CHUNK = /[\\/]runtime[\\/]setup[\\/]bug-lt(?:\.plain)?\.(?:m?js|ts)$/
+
 export default defineNuxtModule<ModuleOptions>({
   meta: {
     name: '@lenne.tech/bug.lt',
@@ -150,12 +159,16 @@ export default defineNuxtModule<ModuleOptions>({
       }
     }
 
+    // A runtime default set by the app wins, so an app can ship switched off
+    // and let single stages switch it on (NUXT_PUBLIC_BUG_LT_ENABLED=true)
+    const appConfig = nuxt.options.runtimeConfig.public.bugLt as { enabled?: boolean } | undefined
+
     // Add runtime config
     // The options are resolved against `defaults` above. In an app, Nuxt infers the
     // public runtime config type from those resolved values (all fields required),
     // while `ModuleOptions` keeps them optional, so the literal is cast to that type.
     nuxt.options.runtimeConfig.public.bugLt = {
-      enabled: options.enabled,
+      enabled: appConfig?.enabled ?? true,
       ui: options.ui,
       endpoint: options.endpoint,
       autoShow: options.autoShow,
@@ -195,6 +208,16 @@ export default defineNuxtModule<ModuleOptions>({
     addPlugin({
       src: resolver.resolve(useUi ? './runtime/plugins/bug-lt' : './runtime/plugins/bug-lt.plain'),
       mode: 'client',
+    })
+
+    // Nuxt prefetches every dynamic import of the entry. Whether bug.lt is needed is only
+    // known at runtime, so its setup must not be fetched ahead on stages where it is off.
+    nuxt.hook('build:manifest', (manifest) => {
+      for (const entry of Object.values(manifest)) {
+        if (entry.dynamicImports) {
+          entry.dynamicImports = entry.dynamicImports.filter(id => !SETUP_CHUNK.test(id))
+        }
+      }
     })
 
     // Add components (registered under the same public names in both modes)

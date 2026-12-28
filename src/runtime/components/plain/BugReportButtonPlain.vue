@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useBugReport } from '../../composables/useBugReport.plain'
+import { isBugLtEnabled } from '../../utils/enabled'
 import { captureScreenshot } from '../../utils/screenshot'
 import type { BugReportConfig } from '../../types'
 // Typed via the `*.png` module shim (src/shims.d.ts); resolved to the served
@@ -51,7 +52,7 @@ const handleOpenModal = async (): Promise<void> => {
 }
 
 const config = computed(() => ({
-  autoShow: props.show ?? bugConfig?.autoShow,
+  autoShow: isBugLtEnabled(runtimeConfig.public) && (props.show ?? bugConfig?.autoShow),
   position: (props.position ?? bugConfig?.position ?? 'bottom-right') as NonNullable<Props['position']>,
   buttonColor: props.color ?? bugConfig?.buttonColor ?? '#ef4444',
   buttonText: props.text ?? bugConfig?.buttonText,

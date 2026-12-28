@@ -2,6 +2,7 @@ import { createApp, ref } from 'vue'
 import type { BugReportData, ErrorInfo, UseBugReportReturn, UserInteractionEvent } from '../types'
 import { useRuntimeConfig } from '#imports'
 import BugReportModalPlain from '../components/plain/BugReportModalPlain.vue'
+import { isBugLtEnabled } from '../utils/enabled'
 import { getUserInteractions } from '../utils/userInteractions'
 import { showToast } from '../utils/plainToast'
 
@@ -30,6 +31,11 @@ const lastError = ref<ErrorInfo | null>(null)
 
 export const useBugReport = (): UseBugReportReturn => {
   const openModal = async (errorInfo?: ErrorInfo) => {
+    // Switched off on this stage: the report route answers 404, so offer no form
+    if (!isBugLtEnabled(useRuntimeConfig().public)) {
+      return
+    }
+
     if (errorInfo) {
       lastError.value = errorInfo
     }

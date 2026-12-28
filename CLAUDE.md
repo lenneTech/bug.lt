@@ -34,6 +34,8 @@ This is **Bug LT** - a comprehensive Nuxt 4 module for bug reporting with Linear
 
 **Module Configuration**: Uses `configKey: 'bug'` (not 'bugLt') in Nuxt config. Runtime config separates client/server data - sensitive Linear API keys stay server-side only.
 
+**Runtime switch**: `plugins/bug-lt(.plain).ts` only read `runtimeConfig.public.bugLt.enabled` and load `setup/bug-lt(.plain).ts` with a dynamic import. Never import anything from `setup/`, `components/` or the recorders statically into the plugins, otherwise every page downloads the module again even when it is off.
+
 **State Management**: Global composable state with useOverlay for modal management. Modal instance lifecycle requires proper cleanup to avoid null reference errors.
 
 ## Common Development Commands
