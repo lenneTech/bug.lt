@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/) and uses [Conventional Commits](https://conventionalcommits.org/).
 
+## [1.7.0](https://github.com/lenneTech/bug.lt/compare/v1.6.11...v1.7.0) (2026-12-28)
+
+### 🚀 Features
+
+* switch bug.lt on and off per stage at runtime ([bb45b17](https://github.com/lenneTech/bug.lt/commit/bb45b17ae39b7f37f97b92154321a365a1f67cb0))
+
+### 👷 CI/CD
+
+* docs rebuild reads the GitLab host from an organization secret ([4605830](https://github.com/lenneTech/bug.lt/commit/4605830aab3515b4c169ec545d0cffac891ca4da))
+
 ## [1.6.11](https://github.com/lenneTech/bug.lt/compare/v1.6.10...v1.6.11) (2026-12-10)
 
 ### 🐛 Bug Fixes
