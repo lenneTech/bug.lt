@@ -28,4 +28,17 @@ export default createConfigForNuxt({
         '@stylistic/no-tabs': 'off',
       },
     },
+    // Recommended since @eslint/js 10. These two files predate the rules, all other files are checked.
+    {
+      files: ['src/runtime/utils/linearApi.ts', 'src/runtime/utils/screenshot.ts'],
+      rules: {
+        'preserve-caught-error': 'off',
+      },
+    },
+    {
+      files: ['src/runtime/utils/linearApi.ts'],
+      rules: {
+        'no-useless-assignment': 'off',
+      },
+    },
   )
